@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdNuke · Network-wide ad blocking for Windows and Linux</title>
+<meta name="description" content="AdNuke blocks ads, trackers and telemetry for every device on your network at the DNS level. Windows and Linux, with an optional local AI.">
+<meta property="og:title" content="AdNuke · Network-wide ad blocking">
+<meta property="og:description" content="Ads stop at the DNS, for every device on your network. Windows and Linux.">
+<meta property="og:image" content="https://adnuke.io/assets/icon-256.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<script>
+  (function () {
+    var saved = localStorage.getItem('adnuke-site-theme');
+    var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="AdNuke home">
+      <img class="only-light" src="assets/mark-light.png" alt="" width="34" height="26">
+      <img class="only-dark" src="assets/mark-dark.png" alt="" width="34" height="26">
+      AdNuke
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#editions">Pricing</a>
+      <a href="#apps">CLI &amp; app</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="right-tools">
+      <a class="acct" href="/account/">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span>Account</span>
+      </a>
+      <button class="tt" id="tt" type="button" aria-label="Switch light or dark theme">
+        <span class="knob">
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">v0.5.0 · Redesigned app · Windows and Linux</span>
+        <h1>Ads stop at the DNS. For every device on your network.</h1>
+        <p class="lede">AdNuke runs on one PC and answers your network's DNS lookups. Ad, tracker and telemetry hosts never get an address, so phones, TVs, consoles and laptops are covered without installing anything on them.</p>
+        <div class="cta">
+          <a class="btn primary" href="/account/?buy=premium">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.5 8 9.5 4.6-1 8-4.5 8-9.5V6z"/><path d="m13 7-3 5h4l-3 5"/></svg>
+            Buy Premium <small data-price="premium">$9.99</small>
+          </a>
+          <a class="btn" href="/account/?buy=light">
+            Buy Light <small data-price="light">$4.99</small>
+          </a>
+          </a>
+        </div>
+        <p class="meta">Pay once, get every version. 64-bit Windows 10/11, Debian, Ubuntu, Mint, Kali or Fedora. Pay with UPI, RuPay or a card. <a href="/account/">Already bought? Download</a> · <a href="#downloads">What's included</a></p>
+      </div>
+      <div class="hero-art">
+        <img class="only-light" src="assets/logo-light.png" alt="AdNuke logo: a shield with a lightning bolt" width="560" height="452">
+        <img class="only-dark" src="assets/logo-dark.png" alt="AdNuke logo: a shield with a lightning bolt" width="560" height="457">
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:clamp(40px,6vw,72px)">
+      <div class="stats">
+        <div class="stat"><div class="v">131/131</div><div class="k">hosts blocked on the d3ward ad-block test</div></div>
+        <div class="stat"><div class="v">274k</div><div class="k">ad and tracker domains, updated daily</div></div>
+        <div class="stat"><div class="v">0.07 ms</div><div class="k">median answer for a blocked or cached name</div></div>
+        <div class="stat"><div class="v">80k/s</div><div class="k">queries on mixed traffic, one PC</div></div>
+      </div>
+      <p class="stats-note">Measured on a 12-thread laptop with the full blocklist: 8 client threads for 8 seconds, 30% ad lookups and 70% normal ones.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How it works</span>
+        <h2>A sieve, coarse mesh first.</h2>
+        <p>Every lookup passes through stages ordered by cost. Most ad traffic is caught by the first and cheapest check, the expensive ones only see what slips through, and normal browsing flows straight past.</p>
+      </div>
+      <div class="sieve">
+        <div class="stage" style="--w:100%"><span class="n">01</span><div><h3>Bypass control</h3><p>Firefox's built-in encrypted DNS and iCloud Private Relay are told to keep using AdNuke; public DNS-over-HTTPS servers are blocked.</p></div><span class="cost">name match</span></div>
+        <div class="stage" style="--w:96%"><span class="n">02</span><div><h3>Blocklist</h3><p>274,000 domains from maintained lists. One entry covers every subdomain, stored as 8-byte fingerprints.</p></div><span class="cost">one hash per label</span></div>
+        <div class="stage" style="--w:92%"><span class="n">03</span><div><h3>Answer cache</h3><p>Repeat lookups are answered from memory with their TTLs counted down, split across 16 locks.</p></div><span class="cost">~0.07 ms</span></div>
+        <div class="stage" style="--w:88%"><span class="n">04</span><div><h3>Pattern engine</h3><p>Names never seen before are scored against known ad networks and ad-style subdomain labels.</p></div><span class="cost">new names only</span></div>
+        <div class="stage" style="--w:84%"><span class="n">05</span><div><h3>Upstream and CNAME check <span class="tag">uncloaks</span></h3><p>Allowed names go to 8.8.8.8 (1.1.1.1 as fallback). If any alias in the answer is a listed tracker, the lookup is blocked.</p></div><span class="cost">internet round trip</span></div>
+        <div class="stage" style="--w:80%"><span class="n">06</span><div><h3>AI traffic review <span class="tag">Premium</span></h3><p>In the background, a local model reviews the names your devices looked up and blocks ad hosts the lists missed.</p></div><span class="cost">background, off the path</span></div>
+        <p class="out">What comes out the bottom is normal traffic, answered at full speed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Features</span>
+        <h2>Router-level blocking with a proper control panel.</h2>
+        <p>Point your router's DNS at the AdNuke machine and every device behind it is filtered.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Every device, nothing to install</h3><p>Phones, smart TVs, consoles and guest devices are covered as soon as they use the network's DNS.</p></div>
+        <div class="card"><div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Lists that keep up</h3><p>OISD Big and StevenBlack are downloaded and refreshed every day. A failed download never replaces a good copy.</p></div>
+        <div class="card"><div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg></div><h3>Trackers can't hide</h3><p>CNAME un-cloaking reads the whole answer chain, so a first-party alias for a tracker is blocked too.</p></div>
+        <div class="card"><div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Live control panel</h3><p>Two sign-in profiles, live CPU and memory graphs, a self-wiping block log, power controls and diagnostics. Fits any screen size.</p></div>
+        <div class="card"><div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div><h3>Local AI, optional</h3><p>Premium can use a model running on your own PC through Ollama to inspect sites and review traffic. Nothing is sent to a cloud.</p></div>
+        <div class="card"><div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Secure by default</h3><p>Each profile must set its own password at first sign-in. Passwords are stored as Argon2 hashes, and repeated wrong guesses lock the address.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="editions">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Editions</span>
+        <h2>Pick Premium or Light.</h2>
+        <p>Both have the same DNS engine and the same blocking. Premium adds the local AI. Pay once; every future version is included.</p>
+      </div>
+      <div class="editions">
+        <div class="ed featured">
+          <h3>AdNuke Premium <span class="tag">local AI</span></h3>
+          <p class="sub">Everything, plus a model on your own PC that inspects pages and reviews your network's traffic.</p>
+          <div class="price"><span class="amt" data-price="premium">$9.99</span><span class="per">one-time · includes Light</span></div>
+          <ul>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Full DNS engine and 274k-domain lists</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Admin panel with both profiles</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Real page inspection for any site</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>AI traffic review and a live thinking console</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Windows installer can set up Ollama for you</li>
+          </ul>
+          <div class="buy">
+            <a class="btn primary" href="/account/?buy=premium">Buy Premium</a>
+            <p>Windows installer and portable zip, .deb, .rpm, static Linux binary, AppImage and the Linux desktop app.</p>
+          </div>
+        </div>
+        <div class="ed">
+          <h3>AdNuke Light</h3>
+          <p class="sub">The same blocker and panel with no AI and nothing extra to install. Works offline after setup.</p>
+          <div class="price"><span class="amt" data-price="light">$4.99</span><span class="per">one-time</span></div>
+          <ul>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Full DNS engine and 274k-domain lists</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Admin panel with both profiles</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Real page inspection for any site</li>
+            <li class="no"><svg class="ic" viewBox="0 0 24 24"><path d="M6 12h12"/></svg>No AI review</li>
+            <li class="no"><svg class="ic" viewBox="0 0 24 24"><path d="M6 12h12"/></svg>No Ollama download</li>
+          </ul>
+          <div class="buy">
+            <a class="btn" href="/account/?buy=light">Buy Light</a>
+            <p>Windows installer and portable zip, .deb, .rpm, static Linux binary, AppImage and the Linux desktop app.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pay-note"><span>Pay with</span><span class="chip">UPI</span><span class="chip">RuPay</span><span class="chip">Credit and debit cards</span><span>Checkout by Dodo Payments, which handles tax and receipts. <a href="/account/">Already bought? Sign in to download.</a></span></div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Command line &amp; desktop app</span>
+        <h2>Control it from a terminal or a window.</h2>
+        <p>Besides the web panel, AdNuke has <span class="mono">adnukectl</span> for Windows and Linux terminals, and one desktop window that looks and works the same on both. They talk to the running service over a local control channel that only this machine can use.</p>
+      </div>
+      <div class="editions">
+        <div class="ed">
+          <h3>adnukectl <span class="tag">Windows + Linux</span></h3>
+          <p class="sub">Status, on/off, check, block or allow a domain, devices, list updates and password resets, from any terminal.</p>
+<pre class="code"><button class="copy" type="button">Copy</button>$ adnukectl status
+AdNuke Premium 0.5.0  ·  protection ON
+  Lookups              3    blocked 1 (33.3%)
+  Blocklist      274,203    domains
+  Devices              1    CPU 17%  ·  RAM 73%
+
+$ adnukectl check doubleclick.net
+doubleclick.net: BLOCKED</pre>
+          <p class="sub" style="margin-top:var(--s4)">Included with both editions. On Linux, run it with sudo or join the <span class="mono">adnuke</span> group once: <span class="mono">sudo usermod -aG adnuke $USER</span>.</p>
+        </div>
+        <div class="ed">
+          <h3>AdNuke desktop app <span class="tag">New in 0.5.0</span></h3>
+          <p class="sub">Redesigned from scratch, and the same window everywhere: Overview, Activity, Blocklist and System pages with live charts. AdNuke.exe opens it on Windows, and <span class="mono">adnuke-gui</span> opens it on KDE, GNOME and other Linux desktops, on Wayland or X11.</p>
+          <ul>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Protection on/off, live lookups, blocks and blocklist size</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Pattern engine on/off and its learned domains</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>CPU and memory of the AdNuke machine</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Check, block or allow any domain</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Recent blocks, busiest devices, one-click list update</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Restart, turn off or force-stop the machine, with a confirm step</li>
+            <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Linux: Ubuntu 20.04, Debian 11, current Fedora and newer</li>
+          </ul>
+          <p class="sub" style="margin-top:var(--s4)">Included with both editions. On Linux, download it from <a href="/account/">your account</a>; on Windows it's already inside AdNuke.exe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Install</span>
+        <h2>Running in a few minutes.</h2>
+        <p>Install it on one always-on PC, then point your router at it.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="win">Windows</button>
+        <button role="tab" aria-selected="false" data-tab="deb">Debian / Ubuntu</button>
+        <button role="tab" aria-selected="false" data-tab="rpm">Fedora</button>
+        <button role="tab" aria-selected="false" data-tab="appimage">AppImage (legacy)</button>
+      </div>
+
+      <div class="panel active" id="tab-win" role="tabpanel">
+        <div class="steps">
+          <div class="step"><div><h4>Run the installer</h4><p>Download <b>AdNuke-Premium-Setup-0.5.0.exe</b> (or the Light one) from <a href="/account/">your account</a> and approve the administrator prompt. Choose your shortcuts, start-at-sign-in, and whether to set up the local AI.</p></div></div>
+          <div class="step"><div><h4>Allow it through the firewall</h4><p>On first launch AdNuke asks to add three firewall rules (DNS on port 53, the panel on port 80, Private and Domain networks only).</p></div></div>
+          <div class="step"><div><h4>Sign in and set your passwords</h4><p>Open <span class="mono">http://localhost</span>. Sign in with <span class="mono">admin / admin</span> or <span class="mono">root / admin</span>; each profile then has to choose its own password.</p></div></div>
+          <div class="step"><div><h4>Point your router at it</h4><p>Set the DNS server in your router's DHCP settings to this PC's address (the panel shows it).</p></div></div>
+        </div>
+        <div class="note"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>The installer isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Click <b>More info</b>, then <b>Run anyway</b>. You can check the file against <b>SHA256SUMS.txt</b> from your account first.</span></div>
+      </div>
+
+      <div class="panel" id="tab-deb" role="tabpanel">
+        <div class="steps">
+          <div class="step"><div><h4>Download the package</h4><p>From <a href="/account/">your account</a>: <span class="mono">adnuke_0.5.0_amd64.deb</span> for Premium or <span class="mono">adnuke-light_0.5.0_amd64.deb</span> for Light, plus <span class="mono">adnuke-gui_0.5.0_amd64.deb</span> if you want the desktop app.</p></div></div>
+          <div class="step"><div><h4>Install it</h4><p>Run this in the folder you downloaded to. apt pulls in the one dependency (curl) automatically, and the service starts right away and on every boot.</p>
+<pre class="code"><button class="copy" type="button">Copy</button>sudo apt install ./adnuke_0.5.0_amd64.deb      # or ./adnuke-light_0.5.0_amd64.deb
+sudo apt install ./adnuke-gui_0.5.0_amd64.deb  # optional desktop app</pre></div></div>
+          <div class="step"><div><h4>Check it is running</h4>
+<pre class="code"><button class="copy" type="button">Copy</button>systemctl status adnuke
+dig @127.0.0.1 doubleclick.net    # answers 0.0.0.0</pre></div></div>
+        </div>
+        <div class="note info"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>On Ubuntu and Debian desktops, systemd-resolved holds port 53. The package turns off only that stub listener, keeps the machine's own DNS working, and restores everything on removal. To update, install the newer .deb from your account the same way.</span></div>
+      </div>
+
+      <div class="panel" id="tab-rpm" role="tabpanel">
+        <div class="steps">
+          <div class="step"><div><h4>Download the package</h4><p>From <a href="/account/">your account</a>: <span class="mono">adnuke-0.5.0-1.x86_64.rpm</span> for Premium or <span class="mono">adnuke-light-0.5.0-1.x86_64.rpm</span> for Light, plus <span class="mono">adnuke-gui-0.5.0-1.x86_64.rpm</span> if you want the desktop app.</p></div></div>
+          <div class="step"><div><h4>Install it</h4><p>Run this in the folder you downloaded to. The service starts right away and on every boot.</p>
+<pre class="code"><button class="copy" type="button">Copy</button>sudo dnf install ./adnuke-0.5.0-1.x86_64.rpm      # or ./adnuke-light-0.5.0-1.x86_64.rpm
+sudo dnf install ./adnuke-gui-0.5.0-1.x86_64.rpm  # optional desktop app</pre></div></div>
+          <div class="step"><div><h4>Open the panel</h4><p>Find <b>AdNuke</b> in the GNOME or KDE application menu, or browse to the address the installer prints. To update, install the newer .rpm from your account the same way.</p></div></div>
+        </div>
+        <div class="note info"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>If firewalld is running, the package opens DNS and the panel in your default zone once, and on removal closes only what it opened. It also turns off systemd-resolved's stub listener and restores it on removal.</span></div>
+      </div>
+
+      <div class="panel" id="tab-appimage" role="tabpanel">
+        <div class="steps">
+          <div class="step"><div><h4>Only if the .deb and .rpm aren't an option</h4><p>The .deb and .rpm are the recommended installs: they start AdNuke at boot and update with your system. The legacy AppImage runs the ad blocker only while it's open.</p></div></div>
+          <div class="step"><div><h4>Run it</h4><p>Download <b>AdNuke-0.5.0-x86_64.AppImage</b> (or the Light one) from <a href="/account/">your account</a>, then:</p>
+<pre class="code"><button class="copy" type="button">Copy</button>chmod +x AdNuke-0.5.0-x86_64.AppImage
+./AdNuke-0.5.0-x86_64.AppImage    # the window; asks for your password to start the blocker</pre></div></div>
+          <div class="step"><div><h4>Or without the window</h4>
+<pre class="code"><button class="copy" type="button">Copy</button>sudo ./AdNuke-0.5.0-x86_64.AppImage service    # Ctrl+C stops it
+./AdNuke-0.5.0-x86_64.AppImage ctl status         # adnukectl</pre></div></div>
+        </div>
+        <div class="note info"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>Needs FUSE to mount; without it, add <span class="mono">--appimage-extract-and-run</span>. Closing the window stops the ad blocker. Settings and lists live in <span class="mono">/var/lib/adnuke</span>, the same folder the packages use.</span></div>
+      </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Downloads</span>
+        <h2>Version 0.5.0</h2>
+        <p>Every file that comes with a purchase. Premium unlocks all of them; Light unlocks the Light files, the desktop app and the checksums. <a href="/account/">Sign in to download.</a></p>
+      </div>
+      <table class="files">
+        <thead><tr><th>File</th><th>Edition</th><th class="hide-sm">Platform</th><th>Size</th></tr></thead>
+        <tbody id="files"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>Straight answers.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>How do I pay, and what do I get?</summary><p>Checkout runs on Dodo Payments: UPI and RuPay in India, credit and debit cards everywhere. You pay once and get your edition for Windows and Linux, every future version, and the desktop app. Premium includes Light.</p></details>
+        <details><summary>I paid. Where's my download?</summary><p>Sign in on the <a href="/account/">account page</a> with the Google account you bought with. Downloads unlock within a minute of paying, and new versions appear there as they're released.</p></details>
+        <details><summary>Does it remove YouTube ads?</summary><p>No, and no DNS blocker can. YouTube serves its in-video ads from the same servers as the videos, so blocking them would break YouTube. AdNuke removes the ads and trackers that come from separate ad domains, which is most of them on most sites. For YouTube, use a browser extension such as uBlock Origin on the device.</p></details>
+        <details><summary>What are the default passwords?</summary><p><span class="mono">admin / admin</span> for Administrator and <span class="mono">root / admin</span> for Super administrator. Each profile is locked to a "choose your password" page until it sets its own, so the defaults never stay in use.</p></details>
+        <details><summary>Does anything leave my network?</summary><p>Allowed lookups go to the upstream DNS server like any resolver, and the blocklists are downloaded once a day from their maintainers. The AI in Premium runs on your own PC through Ollama. AdNuke has no telemetry.</p></details>
+        <details><summary>Why can't other devices reach it?</summary><p>Allow it through the firewall (Windows asks on first launch; on Linux with ufw, run <span class="mono">sudo ufw allow 53</span> and <span class="mono">sudo ufw allow 80/tcp</span>). On Windows the network must be set to Private.</p></details>
+        <details><summary>Something broke after I installed it.</summary><p>Add the site's domain to <span class="mono">allowlist.txt</span> next to the program (on Linux, <span class="mono">/var/lib/adnuke</span>) and restart AdNuke. The allowlist beats every list.</p></details>
+        <details><summary>Can I run Premium and Light together?</summary><p>No. Both need ports 53 and 80, so only one can run at a time. On Linux the two packages refuse to install side by side.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AdNuke 0.5.0 · <a href="/account/">Account</a> · <a href="#editions">Pricing</a></span>
+    <span>The admin panel uses plain HTTP. Keep it on your own network.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  document.getElementById('tt').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('adnuke-site-theme', next);
+  });
+
+  document.querySelectorAll('.tabs button').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b === tab ? 'true' : 'false'); });
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'tab-' + tab.dataset.tab); });
+    });
+  });
+
+  document.querySelectorAll('pre.code').forEach(function (pre) {
+    var button = pre.querySelector('.copy');
+    button.addEventListener('click', function () {
+      var text = Array.prototype.filter.call(pre.childNodes, function (n) { return n !== button; })
+        .map(function (n) { return n.textContent; }).join('').trim();
+      navigator.clipboard.writeText(text).then(function () {
+        button.textContent = 'Copied';
+        setTimeout(function () { button.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
+
+  var files = [
+    ['AdNuke-Premium-Setup-0.5.0.exe', 'Premium', 'Windows installer', '5.1 MB'],
+    ['AdNuke-Premium-0.5.0-win64.zip', 'Premium', 'Windows portable', '3.8 MB'],
+    ['adnuke_0.5.0_amd64.deb', 'Premium', 'Debian / Ubuntu .deb', '1.9 MB'],
+    ['adnuke-0.5.0-1.x86_64.rpm', 'Premium', 'Fedora .rpm', '1.5 MB'],
+    ['adnuke-0.5.0-linux-x86_64.tar.gz', 'Premium', 'Linux static binary', '1.8 MB'],
+    ['AdNuke-0.5.0-x86_64.AppImage', 'Premium', 'Linux AppImage (legacy)', '5.5 MB'],
+    ['AdNuke-Light-Setup-0.5.0.exe', 'Light', 'Windows installer', '5.1 MB'],
+    ['AdNuke-Light-0.5.0-win64.zip', 'Light', 'Windows portable', '3.8 MB'],
+    ['adnuke-light_0.5.0_amd64.deb', 'Light', 'Debian / Ubuntu .deb', '1.9 MB'],
+    ['adnuke-light-0.5.0-1.x86_64.rpm', 'Light', 'Fedora .rpm', '1.5 MB'],
+    ['adnuke-light-0.5.0-linux-x86_64.tar.gz', 'Light', 'Linux static binary', '1.7 MB'],
+    ['AdNuke-Light-0.5.0-x86_64.AppImage', 'Light', 'Linux AppImage (legacy)', '5.4 MB'],
+    ['adnuke-gui_0.5.0_amd64.deb', 'Both', 'Linux desktop app .deb', '3.4 MB'],
+    ['adnuke-gui-0.5.0-1.x86_64.rpm', 'Both', 'Linux desktop app .rpm', '2.6 MB'],
+    ['SHA256SUMS.txt', 'Both', 'Checksums', '1 KB']
+  ];
+  document.getElementById('files').innerHTML = files.map(function (f) {
+    return '<tr><td class="f"><a class="locked" href="/account/?file=' + encodeURIComponent(f[0]) + '">' + f[0] + '</a></td><td>' + f[1] +
+      '</td><td class="hide-sm">' + f[2] + '</td><td class="sz">' + f[3] + '</td></tr>';
+  }).join('');
+
+  fetch('/config.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (cfg) {
+    var prices = (cfg && cfg.prices) || {};
+    document.querySelectorAll('[data-price]').forEach(function (el) {
+      if (prices[el.dataset.price]) el.textContent = prices[el.dataset.price];
+    });
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

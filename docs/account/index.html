@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your account · AdNuke</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<script>
+  (function () {
+    var saved = localStorage.getItem('adnuke-site-theme');
+    var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="AdNuke home">
+      <img class="only-light" src="/assets/mark-light.png" alt="" width="34" height="26">
+      <img class="only-dark" src="/assets/mark-dark.png" alt="" width="34" height="26">
+      AdNuke
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="/#how">How it works</a>
+      <a href="/#editions">Pricing</a>
+      <a href="/#install">Install</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="right-tools">
+      <button class="tt" id="tt" type="button" aria-label="Switch light or dark theme">
+        <span class="knob">
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="account">
+  <div class="wrap" style="max-width:880px">
+    <h1>Your AdNuke account</h1>
+    <p class="lede">Buy an edition once, then download every version for Windows and Linux from here.</p>
+
+    <div class="msg" id="msg" role="status"></div>
+
+    <div class="box hidden" id="not-ready">
+      <h2>Purchases open soon</h2>
+      <p>The store isn't switched on yet. Check back shortly.</p>
+    </div>
+
+    <div class="box hidden" id="signed-out">
+      <h2>Sign in to buy or download</h2>
+      <p>Use the same Google account every time: your purchases and downloads belong to it.</p>
+      <button class="btn google" id="signin" type="button">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        Continue with Google
+      </button>
+    </div>
+
+    <div class="hidden" id="signed-in">
+      <div class="box who">
+        <span>Signed in as <b id="email"></b></span>
+        <button class="btn small" id="signout" type="button">Sign out</button>
+      </div>
+
+      <div class="box">
+        <h2>Your editions</h2>
+        <div class="owned">
+          <div class="own" data-edition="premium">
+            <h3>AdNuke Premium <span class="state no">Not owned</span></h3>
+            <p style="margin:0">DNS blocking plus the local AI. Includes Light.</p>
+            <button class="btn primary small buy" type="button" data-edition="premium">Buy Premium · <span data-price="premium"></span></button>
+          </div>
+          <div class="own" data-edition="light">
+            <h3>AdNuke Light <span class="state no">Not owned</span></h3>
+            <p style="margin:0">The same blocker and panel, no AI.</p>
+            <button class="btn small buy" type="button" data-edition="light">Buy Light · <span data-price="light"></span></button>
+          </div>
+        </div>
+        <p style="margin:var(--s4) 0 0;font-size:14px">One-time payment, every future version included. Pay with UPI, RuPay and cards in India, or cards worldwide. Checkout is handled by Dodo Payments.</p>
+      </div>
+
+      <div class="box">
+        <h2 id="dl-title">Downloads</h2>
+        <p id="dl-empty">Buy an edition to unlock its downloads.</p>
+        <div class="dl-list" id="dl-list"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AdNuke · <a href="/">Home</a> · <a href="/#faq">FAQ</a></span>
+    <span>Payments by Dodo Payments. Sign-in by Google through Supabase.</span>
+  </div>
+</footer>
+
+<script src="/assets/store.js"></script>
+<script>
+(function () {
+  var S = window.AdNukeStore;
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('tt').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('adnuke-site-theme', next);
+  });
+
+  var params = new URLSearchParams(location.search);
+  var highlight = params.get('file');
+  var paid = params.get('paid');
+  var paidStatus = params.get('status');
+  if (params.get('buy')) sessionStorage.setItem('adnuke-buy', params.get('buy'));
+  ['buy', 'paid', 'status', 'payment_id', 'subscription_id', 'email', 'license_key'].forEach(function (k) { params.delete(k); });
+  history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : ''));
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
+  }
+  function say(kind, text) {
+    var m = $('msg');
+    m.className = 'msg show ' + kind;
+    m.textContent = text;
+  }
+  function show(id) {
+    ['not-ready', 'signed-out', 'signed-in'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); });
+  }
+  function size(n) {
+    return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  }
+  function kind(n) {
+    if (/Setup-.*\.exe$/.test(n)) return 'Windows installer';
+    if (/win64\.zip$/.test(n)) return 'Windows portable';
+    if (/^adnuke-gui.*\.deb$/.test(n)) return 'Linux desktop app .deb';
+    if (/^adnuke-gui.*\.rpm$/.test(n)) return 'Fedora desktop app .rpm';
+    if (/\.deb$/.test(n)) return 'Debian / Ubuntu .deb';
+    if (/\.rpm$/.test(n)) return 'Fedora .rpm';
+    if (/linux-x86_64\.tar\.gz$/.test(n)) return 'Linux static binary';
+    if (/\.AppImage$/.test(n)) return 'Linux AppImage (legacy)';
+    if (n === 'SHA256SUMS.txt') return 'Checksums';
+    return '';
+  }
+  var EDITION = { premium: 'Premium', light: 'Light', any: 'Both' };
+
+  function render(st) {
+    $('email').textContent = st.email;
+    document.querySelectorAll('.own').forEach(function (card) {
+      var has = st.editions.indexOf(card.dataset.edition) >= 0;
+      var badge = card.querySelector('.state');
+      badge.className = 'state ' + (has ? 'yes' : 'no');
+      badge.textContent = has ? 'Owned' : 'Not owned';
+      card.querySelector('.buy').classList.toggle('hidden', has);
+    });
+    var list = $('dl-list');
+    if (!st.release) {
+      $('dl-title').textContent = 'Downloads';
+      $('dl-empty').textContent = st.editions.length ? 'Downloads are unavailable right now. Please try again in a few minutes.' : 'Buy an edition to unlock its downloads.';
+      $('dl-empty').classList.remove('hidden');
+      list.innerHTML = '';
+      return;
+    }
+    $('dl-title').textContent = 'Downloads · ' + st.release.tag;
+    var ORDER = ['Windows installer', 'Windows portable', 'Debian / Ubuntu .deb', 'Fedora .rpm', 'Linux static binary',
+      'Linux AppImage (legacy)', 'Linux desktop app .deb', 'Fedora desktop app .rpm', 'Checksums'];
+    var ED = { premium: 0, light: 1, any: 2 };
+    var files = st.release.files.filter(function (f) { return f.allowed; }).sort(function (a, b) {
+      return (ED[a.edition] - ED[b.edition]) || (ORDER.indexOf(kind(a.name)) - ORDER.indexOf(kind(b.name)));
+    });
+    $('dl-empty').classList.toggle('hidden', files.length > 0);
+    list.innerHTML = files.map(function (f) {
+      return '<div class="dl-row' + (f.name === highlight ? ' hl' : '') + '">' +
+        '<div><div class="n">' + esc(f.name) + '</div><div class="k">' + esc(EDITION[f.edition] + ' · ' + kind(f.name)) + '</div></div>' +
+        '<span class="sz">' + size(f.size) + '</span>' +
+        '<button class="btn small" type="button" data-file="' + esc(f.name) + '">Download</button></div>';
+    }).join('');
+  }
+
+  function refresh() {
+    return S.call('status').then(function (st) { render(st); return st; });
+  }
+
+  function checkout(edition) {
+    var btns = document.querySelectorAll('.buy');
+    btns.forEach(function (b) { b.disabled = true; });
+    say('info', 'Opening checkout…');
+    return S.call('checkout', { edition: edition }).then(function (r) {
+      location.href = r.checkout_url;
+    }, function (e) {
+      btns.forEach(function (b) { b.disabled = false; });
+      if (e.code === 'already_owned') { say('ok', 'You already own this edition.'); return refresh(); }
+      say('err', 'Checkout could not start: ' + e.message);
+    });
+  }
+
+  function waitForPurchase(edition, tries) {
+    return refresh().then(function (st) {
+      if (st.editions.indexOf(edition) >= 0) { say('ok', 'Payment received. Your downloads are unlocked below. Thank you!'); return; }
+      if (tries <= 0) { say('info', 'Your payment is still being confirmed. This usually takes under a minute; reload this page to check.'); return; }
+      return new Promise(function (r) { setTimeout(r, 2500); }).then(function () { return waitForPurchase(edition, tries - 1); });
+    });
+  }
+
+  $('signin').addEventListener('click', function () {
+    S.signIn('/account/').catch(function (e) { say('err', e.message); });
+  });
+  $('signout').addEventListener('click', function () {
+    sessionStorage.removeItem('adnuke-buy');
+    S.signOut().then(function () { show('signed-out'); say('info', 'Signed out.'); });
+  });
+  document.querySelectorAll('.buy').forEach(function (b) {
+    b.addEventListener('click', function () { checkout(b.dataset.edition); });
+  });
+  $('dl-list').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-file]');
+    if (!b) return;
+    b.disabled = true;
+    b.textContent = 'Preparing…';
+    S.call('download', { file: b.dataset.file }).then(function (r) {
+      location.href = r.url;
+    }, function (e) {
+      say('err', 'Download failed: ' + e.message);
+    }).then(function () {
+      setTimeout(function () { b.disabled = false; b.textContent = 'Download'; }, 2500);
+    });
+  });
+
+  S.config().then(function (cfg) {
+    var prices = cfg.prices || {};
+    document.querySelectorAll('[data-price]').forEach(function (el) { el.textContent = prices[el.dataset.price] || ''; });
+    if (!S.ready(cfg)) { show('not-ready'); return; }
+    return S.finishSignIn().catch(function (e) { say('err', 'Sign-in failed: ' + e.message); }).then(function () {
+      if (!S.session()) { show('signed-out'); return; }
+      show('signed-in');
+      $('email').textContent = S.session().email;
+      if (paid && paidStatus && paidStatus !== 'succeeded' && paidStatus !== 'processing') {
+        say('err', 'The payment did not go through (' + paidStatus + '). You have not been charged for it; you can try again.');
+        paid = null;
+      }
+      var first = paid ? (say('info', 'Payment received. Unlocking your downloads…'), waitForPurchase(paid, 24)) : refresh();
+      return first.then(function () {
+        var want = sessionStorage.getItem('adnuke-buy');
+        sessionStorage.removeItem('adnuke-buy');
+        var owned = !document.querySelector('.own[data-edition="' + want + '"] .buy') ||
+          document.querySelector('.own[data-edition="' + want + '"] .buy').classList.contains('hidden');
+        if ((want === 'premium' || want === 'light') && !owned) return checkout(want);
+      }).catch(function (e) {
+        if (e.code === 'signin') { show('signed-out'); say('info', 'Your session ended. Please sign in again.'); return; }
+        say('err', e.message);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

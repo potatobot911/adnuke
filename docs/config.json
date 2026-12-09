@@ -1,0 +1,5 @@
+{
+  "supabase_url": "",
+  "supabase_key": "",
+  "prices": { "premium": "$9.99", "light": "$4.99" }
+}

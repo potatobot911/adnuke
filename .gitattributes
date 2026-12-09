@@ -1,0 +1,5 @@
+* text=auto
+# apt and dnf index files are checksummed byte for byte: never touch their line endings
+docs/apt/** -text
+docs/rpm/** -text
+*.png binary
