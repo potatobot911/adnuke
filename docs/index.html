@@ -55,7 +55,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">v0.5.0 · Redesigned app · Windows and Linux</span>
+        <span class="eyebrow">v0.6.0 · Encrypted DNS · Account sync · Windows and Linux</span>
         <h1>Ads stop at the DNS. For every device on your network.</h1>
         <p class="lede">AdNuke runs on one PC and answers your network's DNS lookups. Ad, tracker and telemetry hosts never get an address, so phones, TVs, consoles and laptops are covered without installing anything on them.</p>
         <div class="cta">
@@ -98,7 +98,7 @@
         <div class="stage" style="--w:96%"><span class="n">02</span><div><h3>Blocklist</h3><p>274,000 domains from maintained lists. One entry covers every subdomain, stored as 8-byte fingerprints.</p></div><span class="cost">one hash per label</span></div>
         <div class="stage" style="--w:92%"><span class="n">03</span><div><h3>Answer cache</h3><p>Repeat lookups are answered from memory with their TTLs counted down, split across 16 locks.</p></div><span class="cost">~0.07 ms</span></div>
         <div class="stage" style="--w:88%"><span class="n">04</span><div><h3>Pattern engine</h3><p>Names never seen before are scored against known ad networks and ad-style subdomain labels.</p></div><span class="cost">new names only</span></div>
-        <div class="stage" style="--w:84%"><span class="n">05</span><div><h3>Upstream and CNAME check <span class="tag">uncloaks</span></h3><p>Allowed names go to 8.8.8.8 (1.1.1.1 as fallback). If any alias in the answer is a listed tracker, the lookup is blocked.</p></div><span class="cost">internet round trip</span></div>
+        <div class="stage" style="--w:84%"><span class="n">05</span><div><h3>Upstream and CNAME check <span class="tag">uncloaks</span></h3><p>Allowed names go to Cloudflare (1.1.1.1) and Google (8.8.8.8) over DNS-over-HTTPS, so your ISP can't read or change them. If any alias in the answer is a listed tracker, the lookup is blocked.</p></div><span class="cost">internet round trip</span></div>
         <div class="stage" style="--w:80%"><span class="n">06</span><div><h3>AI traffic review <span class="tag">Premium</span></h3><p>In the background, a local model reviews the names your devices looked up and blocks ad hosts the lists missed.</p></div><span class="cost">background, off the path</span></div>
         <p class="out">What comes out the bottom is normal traffic, answered at full speed.</p>
       </div>
@@ -180,7 +180,7 @@
           <h3>adnukectl <span class="tag">Windows + Linux</span></h3>
           <p class="sub">Status, on/off, check, block or allow a domain, devices, list updates and password resets, from any terminal.</p>
 <pre class="code"><button class="copy" type="button">Copy</button>$ adnukectl status
-AdNuke Premium 0.5.0  ·  protection ON
+AdNuke Premium 0.6.0  ·  protection ON
   Lookups              3    blocked 1 (33.3%)
   Blocklist      274,203    domains
   Devices              1    CPU 17%  ·  RAM 73%
@@ -190,7 +190,7 @@ doubleclick.net: BLOCKED</pre>
           <p class="sub" style="margin-top:var(--s4)">Included with both editions. On Linux, run it with sudo or join the <span class="mono">adnuke</span> group once: <span class="mono">sudo usermod -aG adnuke $USER</span>.</p>
         </div>
         <div class="ed">
-          <h3>AdNuke desktop app <span class="tag">New in 0.5.0</span></h3>
+          <h3>AdNuke desktop app <span class="tag">Windows + Linux</span></h3>
           <p class="sub">Redesigned from scratch, and the same window everywhere: Overview, Activity, Blocklist and System pages with live charts. AdNuke.exe opens it on Windows, and <span class="mono">adnuke-gui</span> opens it on KDE, GNOME and other Linux desktops, on Wayland or X11.</p>
           <ul>
             <li class="yes"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Protection on/off, live lookups, blocks and blocklist size</li>
@@ -223,8 +223,9 @@ doubleclick.net: BLOCKED</pre>
 
       <div class="panel active" id="tab-win" role="tabpanel">
         <div class="steps">
-          <div class="step"><div><h4>Run the installer</h4><p>Download <b>AdNuke-Premium-Setup-0.5.0.exe</b> (or the Light one) from <a href="/account/">your account</a> and approve the administrator prompt. Choose your shortcuts, start-at-sign-in, and whether to set up the local AI.</p></div></div>
+          <div class="step"><div><h4>Run the installer</h4><p>Download <b>AdNuke-Premium-Setup-0.6.0.exe</b> (or the Light one) from <a href="/account/">your account</a> and approve the administrator prompt. Choose your shortcuts, start-at-sign-in, and whether to set up the local AI.</p></div></div>
           <div class="step"><div><h4>Allow it through the firewall</h4><p>On first launch AdNuke asks to add three firewall rules (DNS on port 53, the panel on port 80, Private and Domain networks only).</p></div></div>
+          <div class="step"><div><h4>Activate it</h4><p>In the AdNuke window, choose <b>Sign in with Google</b> and use the Google account you bought AdNuke with. Until then it resolves names but blocks nothing.</p></div></div>
           <div class="step"><div><h4>Sign in and set your passwords</h4><p>Open <span class="mono">http://localhost</span>. Sign in with <span class="mono">admin / admin</span> or <span class="mono">root / admin</span>; each profile then has to choose its own password.</p></div></div>
           <div class="step"><div><h4>Point your router at it</h4><p>Set the DNS server in your router's DHCP settings to this PC's address (the panel shows it).</p></div></div>
         </div>
@@ -233,24 +234,26 @@ doubleclick.net: BLOCKED</pre>
 
       <div class="panel" id="tab-deb" role="tabpanel">
         <div class="steps">
-          <div class="step"><div><h4>Download the package</h4><p>From <a href="/account/">your account</a>: <span class="mono">adnuke_0.5.0_amd64.deb</span> for Premium or <span class="mono">adnuke-light_0.5.0_amd64.deb</span> for Light, plus <span class="mono">adnuke-gui_0.5.0_amd64.deb</span> if you want the desktop app.</p></div></div>
-          <div class="step"><div><h4>Install it</h4><p>Run this in the folder you downloaded to. apt pulls in the one dependency (curl) automatically, and the service starts right away and on every boot.</p>
-<pre class="code"><button class="copy" type="button">Copy</button>sudo apt install ./adnuke_0.5.0_amd64.deb      # or ./adnuke-light_0.5.0_amd64.deb
-sudo apt install ./adnuke-gui_0.5.0_amd64.deb  # optional desktop app</pre></div></div>
+          <div class="step"><div><h4>Download the package</h4><p>From <a href="/account/">your account</a>: <span class="mono">adnuke_0.6.0_amd64.deb</span> for Premium or <span class="mono">adnuke-light_0.6.0_amd64.deb</span> for Light, plus <span class="mono">adnuke-gui_0.6.0_amd64.deb</span> if you want the desktop app.</p></div></div>
+          <div class="step"><div><h4>Install it</h4><p>Run this in the folder you downloaded to. The service starts right away and on every boot.</p>
+<pre class="code"><button class="copy" type="button">Copy</button>sudo apt install ./adnuke_0.6.0_amd64.deb      # or ./adnuke-light_0.6.0_amd64.deb
+sudo apt install ./adnuke-gui_0.6.0_amd64.deb  # optional desktop app</pre></div></div>
           <div class="step"><div><h4>Check it is running</h4>
 <pre class="code"><button class="copy" type="button">Copy</button>systemctl status adnuke
 dig @127.0.0.1 doubleclick.net    # answers 0.0.0.0</pre></div></div>
+          <div class="step"><div><h4>Activate it</h4><p>Run <span class="mono">adnukectl signin</span>, or open the panel's <b>Account &amp; license</b> page, and sign in with the Google account you bought AdNuke with.</p></div></div>
         </div>
         <div class="note info"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>On Ubuntu and Debian desktops, systemd-resolved holds port 53. The package turns off only that stub listener, keeps the machine's own DNS working, and restores everything on removal. To update, install the newer .deb from your account the same way.</span></div>
       </div>
 
       <div class="panel" id="tab-rpm" role="tabpanel">
         <div class="steps">
-          <div class="step"><div><h4>Download the package</h4><p>From <a href="/account/">your account</a>: <span class="mono">adnuke-0.5.0-1.x86_64.rpm</span> for Premium or <span class="mono">adnuke-light-0.5.0-1.x86_64.rpm</span> for Light, plus <span class="mono">adnuke-gui-0.5.0-1.x86_64.rpm</span> if you want the desktop app.</p></div></div>
+          <div class="step"><div><h4>Download the package</h4><p>From <a href="/account/">your account</a>: <span class="mono">adnuke-0.6.0-1.x86_64.rpm</span> for Premium or <span class="mono">adnuke-light-0.6.0-1.x86_64.rpm</span> for Light, plus <span class="mono">adnuke-gui-0.6.0-1.x86_64.rpm</span> if you want the desktop app.</p></div></div>
           <div class="step"><div><h4>Install it</h4><p>Run this in the folder you downloaded to. The service starts right away and on every boot.</p>
-<pre class="code"><button class="copy" type="button">Copy</button>sudo dnf install ./adnuke-0.5.0-1.x86_64.rpm      # or ./adnuke-light-0.5.0-1.x86_64.rpm
-sudo dnf install ./adnuke-gui-0.5.0-1.x86_64.rpm  # optional desktop app</pre></div></div>
+<pre class="code"><button class="copy" type="button">Copy</button>sudo dnf install ./adnuke-0.6.0-1.x86_64.rpm      # or ./adnuke-light-0.6.0-1.x86_64.rpm
+sudo dnf install ./adnuke-gui-0.6.0-1.x86_64.rpm  # optional desktop app</pre></div></div>
           <div class="step"><div><h4>Open the panel</h4><p>Find <b>AdNuke</b> in the GNOME or KDE application menu, or browse to the address the installer prints. To update, install the newer .rpm from your account the same way.</p></div></div>
+          <div class="step"><div><h4>Activate it</h4><p>Run <span class="mono">adnukectl signin</span>, or open the panel's <b>Account &amp; license</b> page, and sign in with the Google account you bought AdNuke with.</p></div></div>
         </div>
         <div class="note info"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>If firewalld is running, the package opens DNS and the panel in your default zone once, and on removal closes only what it opened. It also turns off systemd-resolved's stub listener and restores it on removal.</span></div>
       </div>
@@ -258,12 +261,12 @@ sudo dnf install ./adnuke-gui-0.5.0-1.x86_64.rpm  # optional desktop app</pre></
       <div class="panel" id="tab-appimage" role="tabpanel">
         <div class="steps">
           <div class="step"><div><h4>Only if the .deb and .rpm aren't an option</h4><p>The .deb and .rpm are the recommended installs: they start AdNuke at boot and update with your system. The legacy AppImage runs the ad blocker only while it's open.</p></div></div>
-          <div class="step"><div><h4>Run it</h4><p>Download <b>AdNuke-0.5.0-x86_64.AppImage</b> (or the Light one) from <a href="/account/">your account</a>, then:</p>
-<pre class="code"><button class="copy" type="button">Copy</button>chmod +x AdNuke-0.5.0-x86_64.AppImage
-./AdNuke-0.5.0-x86_64.AppImage    # the window; asks for your password to start the blocker</pre></div></div>
+          <div class="step"><div><h4>Run it</h4><p>Download <b>AdNuke-0.6.0-x86_64.AppImage</b> (or the Light one) from <a href="/account/">your account</a>, then:</p>
+<pre class="code"><button class="copy" type="button">Copy</button>chmod +x AdNuke-0.6.0-x86_64.AppImage
+./AdNuke-0.6.0-x86_64.AppImage    # the window; asks for your password to start the blocker</pre></div></div>
           <div class="step"><div><h4>Or without the window</h4>
-<pre class="code"><button class="copy" type="button">Copy</button>sudo ./AdNuke-0.5.0-x86_64.AppImage service    # Ctrl+C stops it
-./AdNuke-0.5.0-x86_64.AppImage ctl status         # adnukectl</pre></div></div>
+<pre class="code"><button class="copy" type="button">Copy</button>sudo ./AdNuke-0.6.0-x86_64.AppImage service    # Ctrl+C stops it
+./AdNuke-0.6.0-x86_64.AppImage ctl status         # adnukectl</pre></div></div>
         </div>
         <div class="note info"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>Needs FUSE to mount; without it, add <span class="mono">--appimage-extract-and-run</span>. Closing the window stops the ad blocker. Settings and lists live in <span class="mono">/var/lib/adnuke</span>, the same folder the packages use.</span></div>
       </div>
@@ -277,7 +280,7 @@ sudo dnf install ./adnuke-gui-0.5.0-1.x86_64.rpm  # optional desktop app</pre></
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">Downloads</span>
-        <h2>Version 0.5.0</h2>
+        <h2>Version 0.6.0</h2>
         <p>Every file that comes with a purchase. Premium unlocks all of them; Light unlocks the Light files, the desktop app and the checksums. <a href="/account/">Sign in to download.</a></p>
       </div>
       <table class="files">
@@ -295,10 +298,11 @@ sudo dnf install ./adnuke-gui-0.5.0-1.x86_64.rpm  # optional desktop app</pre></
       </div>
       <div class="faq">
         <details><summary>How do I pay, and what do I get?</summary><p>Checkout runs on Dodo Payments: UPI and RuPay in India, credit and debit cards everywhere. You pay once and get your edition for Windows and Linux, every future version, and the desktop app. Premium includes Light.</p></details>
+        <details><summary>Why does AdNuke ask me to sign in?</summary><p>That's how it knows you bought it. Sign in once with the Google account you paid with: AdNuke gets a license for that one device, signed by adnuke.io, and renews it in the background every few days. Offline, a license keeps working for two weeks. One purchase covers up to 5 devices at a time, and you can remove old ones on the <a href="/account/">account page</a>. Signed in, your hand-blocked and allowed domains, learned domains and list subscriptions also sync between your devices.</p></details>
         <details><summary>I paid. Where's my download?</summary><p>Sign in on the <a href="/account/">account page</a> with the Google account you bought with. Downloads unlock within a minute of paying, and new versions appear there as they're released.</p></details>
         <details><summary>Does it remove YouTube ads?</summary><p>No, and no DNS blocker can. YouTube serves its in-video ads from the same servers as the videos, so blocking them would break YouTube. AdNuke removes the ads and trackers that come from separate ad domains, which is most of them on most sites. For YouTube, use a browser extension such as uBlock Origin on the device.</p></details>
         <details><summary>What are the default passwords?</summary><p><span class="mono">admin / admin</span> for Administrator and <span class="mono">root / admin</span> for Super administrator. Each profile is locked to a "choose your password" page until it sets its own, so the defaults never stay in use.</p></details>
-        <details><summary>Does anything leave my network?</summary><p>Allowed lookups go to the upstream DNS server like any resolver, and the blocklists are downloaded once a day from their maintainers. The AI in Premium runs on your own PC through Ollama. AdNuke has no telemetry.</p></details>
+        <details><summary>Does anything leave my network?</summary><p>Allowed lookups go to Cloudflare and Google over encrypted DNS-over-HTTPS, and the blocklists are downloaded once a day from their maintainers. AdNuke checks its license with adnuke.io (your account, a random device ID, the device name and version) and, if you leave sync on, keeps your own block and allow entries in your account. The AI in Premium runs on your own PC through Ollama. AdNuke has no telemetry and never sends the names your devices look up anywhere but the DNS resolvers.</p></details>
         <details><summary>Why can't other devices reach it?</summary><p>Allow it through the firewall (Windows asks on first launch; on Linux with ufw, run <span class="mono">sudo ufw allow 53</span> and <span class="mono">sudo ufw allow 80/tcp</span>). On Windows the network must be set to Private.</p></details>
         <details><summary>Something broke after I installed it.</summary><p>Add the site's domain to <span class="mono">allowlist.txt</span> next to the program (on Linux, <span class="mono">/var/lib/adnuke</span>) and restart AdNuke. The allowlist beats every list.</p></details>
         <details><summary>Can I run Premium and Light together?</summary><p>No. Both need ports 53 and 80, so only one can run at a time. On Linux the two packages refuse to install side by side.</p></details>
@@ -309,7 +313,7 @@ sudo dnf install ./adnuke-gui-0.5.0-1.x86_64.rpm  # optional desktop app</pre></
 
 <footer>
   <div class="wrap">
-    <span>AdNuke 0.5.0 · <a href="/account/">Account</a> · <a href="#editions">Pricing</a></span>
+    <span>AdNuke 0.6.0 · <a href="/account/">Account</a> · <a href="#editions">Pricing</a></span>
     <span>The admin panel uses plain HTTP. Keep it on your own network.</span>
   </div>
 </footer>
@@ -343,20 +347,20 @@ sudo dnf install ./adnuke-gui-0.5.0-1.x86_64.rpm  # optional desktop app</pre></
   });
 
   var files = [
-    ['AdNuke-Premium-Setup-0.5.0.exe', 'Premium', 'Windows installer', '5.1 MB'],
-    ['AdNuke-Premium-0.5.0-win64.zip', 'Premium', 'Windows portable', '3.8 MB'],
-    ['adnuke_0.5.0_amd64.deb', 'Premium', 'Debian / Ubuntu .deb', '1.9 MB'],
-    ['adnuke-0.5.0-1.x86_64.rpm', 'Premium', 'Fedora .rpm', '1.5 MB'],
-    ['adnuke-0.5.0-linux-x86_64.tar.gz', 'Premium', 'Linux static binary', '1.8 MB'],
-    ['AdNuke-0.5.0-x86_64.AppImage', 'Premium', 'Linux AppImage (legacy)', '5.5 MB'],
-    ['AdNuke-Light-Setup-0.5.0.exe', 'Light', 'Windows installer', '5.1 MB'],
-    ['AdNuke-Light-0.5.0-win64.zip', 'Light', 'Windows portable', '3.8 MB'],
-    ['adnuke-light_0.5.0_amd64.deb', 'Light', 'Debian / Ubuntu .deb', '1.9 MB'],
-    ['adnuke-light-0.5.0-1.x86_64.rpm', 'Light', 'Fedora .rpm', '1.5 MB'],
-    ['adnuke-light-0.5.0-linux-x86_64.tar.gz', 'Light', 'Linux static binary', '1.7 MB'],
-    ['AdNuke-Light-0.5.0-x86_64.AppImage', 'Light', 'Linux AppImage (legacy)', '5.4 MB'],
-    ['adnuke-gui_0.5.0_amd64.deb', 'Both', 'Linux desktop app .deb', '3.4 MB'],
-    ['adnuke-gui-0.5.0-1.x86_64.rpm', 'Both', 'Linux desktop app .rpm', '2.6 MB'],
+    ['AdNuke-Premium-Setup-0.6.0.exe', 'Premium', 'Windows installer', '5.9 MB'],
+    ['AdNuke-Premium-0.6.0-win64.zip', 'Premium', 'Windows portable', '4.8 MB'],
+    ['adnuke_0.6.0_amd64.deb', 'Premium', 'Debian / Ubuntu .deb', '2.8 MB'],
+    ['adnuke-0.6.0-1.x86_64.rpm', 'Premium', 'Fedora .rpm', '2.3 MB'],
+    ['adnuke-0.6.0-linux-x86_64.tar.gz', 'Premium', 'Linux static binary', '2.7 MB'],
+    ['AdNuke-0.6.0-x86_64.AppImage', 'Premium', 'Linux AppImage (legacy)', '6.3 MB'],
+    ['AdNuke-Light-Setup-0.6.0.exe', 'Light', 'Windows installer', '5.8 MB'],
+    ['AdNuke-Light-0.6.0-win64.zip', 'Light', 'Windows portable', '4.8 MB'],
+    ['adnuke-light_0.6.0_amd64.deb', 'Light', 'Debian / Ubuntu .deb', '2.8 MB'],
+    ['adnuke-light-0.6.0-1.x86_64.rpm', 'Light', 'Fedora .rpm', '2.3 MB'],
+    ['adnuke-light-0.6.0-linux-x86_64.tar.gz', 'Light', 'Linux static binary', '2.7 MB'],
+    ['AdNuke-Light-0.6.0-x86_64.AppImage', 'Light', 'Linux AppImage (legacy)', '6.3 MB'],
+    ['adnuke-gui_0.6.0_amd64.deb', 'Both', 'Linux desktop app .deb', '3.4 MB'],
+    ['adnuke-gui-0.6.0-1.x86_64.rpm', 'Both', 'Linux desktop app .rpm', '2.6 MB'],
     ['SHA256SUMS.txt', 'Both', 'Checksums', '1 KB']
   ];
   document.getElementById('files').innerHTML = files.map(function (f) {

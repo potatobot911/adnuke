@@ -44,7 +44,7 @@
 <main class="account">
   <div class="wrap" style="max-width:880px">
     <h1>Your AdNuke account</h1>
-    <p class="lede">Buy an edition once, then download every version for Windows and Linux from here.</p>
+    <p class="lede">Buy an edition once, then download every version for Windows and Linux from here. AdNuke activates when you sign in to it with this same Google account.</p>
 
     <div class="msg" id="msg" role="status"></div>
 
@@ -83,6 +83,13 @@
           </div>
         </div>
         <p style="margin:var(--s4) 0 0;font-size:14px">One-time payment, every future version included. Pay with UPI, RuPay and cards in India, or cards worldwide. Checkout is handled by Dodo Payments.</p>
+      </div>
+
+      <div class="box">
+        <h2>Your devices</h2>
+        <p>AdNuke activates itself when you sign in to it with this account. It works on up to 5 devices at once; remove one you no longer use to free its place.</p>
+        <p id="dev-empty">No AdNuke is activated with this account yet. After installing, open AdNuke and choose Sign in with Google.</p>
+        <div class="dl-list" id="dev-list"></div>
       </div>
 
       <div class="box">
@@ -158,6 +165,16 @@
       badge.textContent = has ? 'Owned' : 'Not owned';
       card.querySelector('.buy').classList.toggle('hidden', has);
     });
+    var devices = st.devices || [];
+    $('dev-empty').classList.toggle('hidden', devices.length > 0);
+    $('dev-list').innerHTML = devices.map(function (d) {
+      var seen = d.last_seen ? new Date(d.last_seen).toLocaleDateString() : '';
+      var what = [EDITION[d.edition] || '', d.platform === 'windows' ? 'Windows' : (d.platform === 'linux' ? 'Linux' : d.platform), d.version ? 'v' + d.version : '', seen ? 'last checked ' + seen : '']
+        .filter(Boolean).join(' · ');
+      return '<div class="dl-row"><div><div class="n">' + esc(d.name || 'AdNuke') + '</div><div class="k">' + esc(what) + '</div></div>' +
+        '<span class="sz">' + esc(d.device_id.slice(0, 8)) + '</span>' +
+        '<button class="btn small" type="button" data-device="' + esc(d.device_id) + '" data-name="' + esc(d.name || 'this device') + '">Remove</button></div>';
+    }).join('');
     var list = $('dl-list');
     if (!st.release) {
       $('dl-title').textContent = 'Downloads';
@@ -216,6 +233,18 @@
   });
   document.querySelectorAll('.buy').forEach(function (b) {
     b.addEventListener('click', function () { checkout(b.dataset.edition); });
+  });
+  $('dev-list').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-device]');
+    if (!b) return;
+    if (!confirm('Remove ' + b.dataset.name + ' from your account? AdNuke on it stops blocking at its next check, until you sign in to it again.')) return;
+    b.disabled = true;
+    S.call('remove_device', { device: b.dataset.device }).then(refresh).then(function () {
+      say('ok', b.dataset.name + ' was removed.');
+    }, function (e) {
+      b.disabled = false;
+      say('err', e.message);
+    });
   });
   $('dl-list').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-file]');
