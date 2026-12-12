@@ -204,14 +204,70 @@
     return S.call('status').then(function (st) { render(st); return st; });
   }
 
+  function hush() {
+    $('msg').className = 'msg';
+    $('msg').textContent = '';
+  }
+  function buyButtons(on) {
+    document.querySelectorAll('.buy').forEach(function (b) { b.disabled = !on; });
+  }
+
+  // Dodo's overlay checkout, self-hosted, loaded only when someone buys.
+  var dodo = null;
+  function loadDodo() {
+    if (!dodo) {
+      dodo = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = '../assets/vendor/dodopayments-checkout-2.3.0.js';
+        s.onload = function () {
+          var D = window.DodoPaymentsCheckout && window.DodoPaymentsCheckout.DodoPayments;
+          if (D) resolve(D); else reject(new Error('checkout script is incomplete'));
+        };
+        s.onerror = function () { reject(new Error('checkout script did not load')); };
+        document.head.appendChild(s);
+      });
+      dodo.catch(function () { dodo = null; });
+    }
+    return dodo;
+  }
+
+  // After a payment the overlay sends the whole page to the return URL
+  // (/account/?paid=…&status=…), which the start-up code below handles.
+  function onCheckoutEvent(ev) {
+    switch (ev && ev.event_type) {
+      case 'checkout.opened':
+        hush();
+        break;
+      case 'checkout.redirect':
+        say('info', 'Finishing your payment…');
+        break;
+      case 'checkout.link_expired':
+        say('err', 'The checkout expired before the payment was made. Choose Buy to start again.');
+        break;
+      case 'checkout.error':
+        say('err', 'Checkout error: ' + ((ev.data && ev.data.message) || 'please try again.'));
+        buyButtons(true);
+        break;
+      case 'checkout.closed':
+        buyButtons(true);
+        if ($('msg').classList.contains('info')) hush();
+        refresh().catch(function () {});
+        break;
+    }
+  }
+
   function checkout(edition) {
-    var btns = document.querySelectorAll('.buy');
-    btns.forEach(function (b) { b.disabled = true; });
+    buyButtons(false);
     say('info', 'Opening checkout…');
     return S.call('checkout', { edition: edition }).then(function (r) {
-      location.href = r.checkout_url;
+      return loadDodo().then(function (D) {
+        D.Initialize({ mode: r.mode === 'live' ? 'live' : 'test', displayType: 'overlay', onEvent: onCheckoutEvent });
+        D.Checkout.open({ checkoutUrl: r.checkout_url });
+      }).catch(function () {
+        location.href = r.checkout_url;
+      });
     }, function (e) {
-      btns.forEach(function (b) { b.disabled = false; });
+      buyButtons(true);
       if (e.code === 'already_owned') { say('ok', 'You already own this edition.'); return refresh(); }
       say('err', 'Checkout could not start: ' + e.message);
     });
